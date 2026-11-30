@@ -562,6 +562,8 @@ textarea.input{height:auto;min-height:140px;padding:14px 16px;resize:vertical}
   .hero-meta{gap:22px}
   .hero-meta div strong{font-size:26px}
   .steps .st{font-size:0}
+  .steps .st::before{font-size:15px}
+  .steps .st.active{font-size:12.5px;white-space:nowrap}
   .about-visual{height:400px}
   .otp input{width:48px;height:56px}
 }

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
 </head>
 
 <body data-page="news">
@@ -36,8 +36,8 @@
   </div>
 </section>
 
-<script src="assets/js/data.js?v=5"></script>
-<script src="assets/js/main.js?v=5"></script>
+<script src="assets/js/data.js?v=6"></script>
+<script src="assets/js/main.js?v=6"></script>
 <script>
 const id = +(new URLSearchParams(location.search).get('id')||0); const n = NEWS[id]||NEWS[0];
 $('#title').textContent=n.t; $('#cat').textContent=n.c; $('#date').textContent=n.d; $('#cover').style.backgroundImage=`url('${n.img}')`;
