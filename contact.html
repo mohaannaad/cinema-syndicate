@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>تواصل معنا | نقابة المهن السينمائية</title>
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body data-page="contact">
+
+<section class="page-hero">
+  <div class="bg-word">تواصل</div>
+  <div class="container">
+    <div class="crumbs" data-reveal><a href="index.html">الرئيسية</a> / <span>تواصل معنا</span></div>
+    <h1 data-split>تواصل <span class="chrome-text">معنا</span></h1>
+    <p class="lead" data-reveal>لا تتردد في مراسلتنا لأي استفسار — فريقنا متواجد دائمًا لمساعدتك وإرشادك.</p>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="contact-cards" data-stagger>
+      <a href="tel:0223963306" class="c-card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></div><div><small>رقم التليفون</small><b dir="ltr" class="num">02 2396 3306</b></div></a>
+      <a href="mailto:info@cinemaegypt.com" class="c-card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7l-10 6L2 7"/></svg></div><div><small>البريد الإلكتروني</small><b>info@cinemaegypt.com</b></div></a>
+      <div class="c-card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 10-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><small>العنوان</small><b>20 شارع عدلي — القاهرة</b></div></div>
+    </div>
+    <div class="layout-2" style="grid-template-columns:1fr 1fr">
+      <form class="panel" id="f" data-reveal onsubmit="return false" novalidate>
+        <h3 class="form-title">أرسل رسالة</h3><p class="form-sub">هنرد عليك في أقرب وقت.</p>
+        <div class="grid-2">
+          <div class="field"><label>الاسم <em>*</em></label><input class="input" required></div>
+          <div class="field"><label>الموبايل <em>*</em></label><input class="input num" required dir="ltr"></div>
+          <div class="field full"><label>البريد الإلكتروني</label><input class="input" type="email" dir="ltr"></div>
+          <div class="field full"><label>الرسالة <em>*</em></label><textarea class="input" required></textarea></div>
+        </div>
+        <button class="btn btn-primary btn-block mt-2" id="send">إرسال</button>
+      </form>
+      <div class="map" data-reveal="left"><iframe loading="lazy" src="https://maps.google.com/maps?q=20%20Adly%20Street%20Cairo&z=16&output=embed" title="الخريطة"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+$('#send').onclick=()=>{ if(!validate($('#f'))) return; $('#f').reset(); toast('تم إرسال رسالتك بنجاح','ok'); };
+</script>
+</body>
+</html>

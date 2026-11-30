@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>الدليل الطبي | نقابة المهن السينمائية</title>
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body data-page="medical">
+
+<section class="page-hero">
+  <div class="bg-word">الرعاية</div>
+  <div class="container">
+    <div class="crumbs" data-reveal><a href="index.html">الرئيسية</a> / <span>الدليل الطبي</span></div>
+    <h1 data-split>الدليل <span class="chrome-text">الطبي</span></h1>
+    <p class="lead" data-reveal>شبكة المستشفيات والمراكز والصيدليات المتعاقدة مع النقابة ضمن مشروع الرعاية الطبية للأعضاء وأسرهم.</p>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="toolbar" data-reveal>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="input" id="q" placeholder="ابحث باسم الجهة أو المنطقة…"></div>
+      <select class="input" id="gov" style="width:200px;background:#fff"><option value="">كل المحافظات</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option></select>
+    </div>
+    <div class="chips mt-0" id="cats" data-reveal style="margin-bottom:30px"></div>
+    <p class="muted" style="font-size:14px;margin-bottom:16px"><b class="num" id="count"></b> جهة متعاقدة · <span style="font-size:12.5px">بيانات تجريبية للعرض</span></p>
+    <div class="dir-grid" id="list"></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:40px">
+  <div class="container">
+    <div class="cta" data-reveal="zoom">
+      <div class="reel-big"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="32" r="5"/><circle cx="32" cy="15" r="6"/><circle cx="32" cy="49" r="6"/><circle cx="17.3" cy="23.5" r="6"/><circle cx="46.7" cy="23.5" r="6"/><circle cx="17.3" cy="40.5" r="6"/><circle cx="46.7" cy="40.5" r="6"/></svg></div>
+      <div><span class="eyebrow">مشروع الرعاية الطبية 2026</span><h2 class="h2 mt-1" style="font-size:clamp(28px,3.2vw,42px)">اشترك في الرعاية الطبية<br>لك ولأسرتك</h2><p class="lead mt-1">تغطية علاجية في شبكة واسعة من المستشفيات والمراكز بخصومات تصل إلى 40%.</p></div>
+      <div class="actions"><button class="btn btn-chrome" id="join">طلب اشتراك</button></div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+const catIcon = {'مستشفيات':'heart','مراكز النظارات':'search','مراكز الأشعة':'shield','معامل التحاليل':'doc','الصيدليات':'cert','أطباء الأسنان':'users','العلاج الطبيعي':'users'};
+const cats = ['الكل', ...new Set(MEDICAL.map(x=>x.c))]; let cat='الكل';
+$('#cats').innerHTML = cats.map(c=>`<button class="chip-btn ${c==='الكل'?'active':''}" data-c="${c}">${c}</button>`).join('');
+function render(){
+  const q=$('#q').value.trim(), g=$('#gov').value;
+  const l = MEDICAL.filter(x=>(cat==='الكل'||x.c===cat)&&(!g||x.g===g)&&(!q||(x.n+x.a).includes(q)));
+  $('#count').textContent = l.length;
+  $('#list').innerHTML = l.length ? l.map((x,i)=>`<div class="dir" style="animation-delay:${i*.05}s">
+    <div class="t"><div class="ic">${I[catIcon[x.c]]}</div><div><h4>${x.n}</h4><span class="muted" style="font-size:13px">${x.c}</span></div></div>
+    <div class="ln">${I.pin}${x.g} — ${x.a}</div><div class="ln">${I.phone}<span dir="ltr">${x.p}</span></div>
+    <div class="ft"><span class="tag ok">${x.disc}</span><a href="tel:${x.p}" class="btn btn-light btn-sm">اتصال</a></div></div>`).join('')
+    : `<div class="empty">لا توجد نتائج مطابقة.</div>`;
+}
+render();
+$('#q').oninput=render; $('#gov').onchange=render;
+$('#cats').onclick=e=>{const b=e.target.closest('button'); if(!b) return; cat=b.dataset.c; $$('#cats button').forEach(x=>x.classList.toggle('active',x===b)); render();};
+$('#join').onclick=()=>{
+  if(!requireMember('medical.html')) return;
+  openModal(`<h3 class="h3">طلب اشتراك في الرعاية الطبية</h3><p class="muted mt-1">اختر الباقة وعدد أفراد الأسرة.</p>
+   <div class="choice-grid mt-2" style="grid-template-columns:1fr 1fr"><label class="choice"><input type="radio" name="pk" checked><span>العضو فقط<small>1,200 ج.م / سنة</small></span></label><label class="choice"><input type="radio" name="pk"><span>العضو والأسرة<small>2,800 ج.م / سنة</small></span></label></div>
+   <button class="btn btn-primary btn-block mt-3" id="mOk">تقديم الطلب</button>`);
+  $('#mOk').onclick=()=>{ closeModal(); toast('تم تقديم طلب الاشتراك — رقم '+refNo('MED'),'ok'); };
+};
+</script>
+</body>
+</html>

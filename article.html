@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>خبر | نقابة المهن السينمائية</title>
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body data-page="news">
+
+<section class="page-hero" style="padding-bottom:70px">
+  <div class="container article">
+    <div class="crumbs" data-reveal><a href="index.html">الرئيسية</a> / <a href="news.html">الأخبار</a> / <span>تفاصيل الخبر</span></div>
+    <div class="meta flex" data-reveal style="color:var(--silver);font-size:14px"><span class="tag" id="cat"></span><span id="date"></span></div>
+    <h1 id="title" data-reveal style="font-size:clamp(28px,3.6vw,46px);margin-top:16px"></h1>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="article">
+      <div class="cover" id="cover" data-reveal="zoom"></div>
+      <p data-reveal>في إنجاز جديد يُضاف إلى رصيد السينما المصرية، يواصل صُنّاع الأفلام من أعضاء النقابة حصد الجوائز والمشاركة في المحافل الدولية، بما يعكس المكانة التي تحتلها السينما المصرية عربيًا ودوليًا.</p>
+      <p data-reveal>وتحرص نقابة المهن السينمائية على دعم أعضائها في مشاركاتهم الخارجية، وتهنئ فريق العمل على هذا النجاح، متمنية لهم مزيدًا من التألق في الفعاليات القادمة.</p>
+      <p data-reveal class="muted" style="font-size:14px">* نص تجريبي للعرض — يُستبدل بالمحتوى الكامل للخبر في النسخة النهائية.</p>
+      <div class="flex mt-3" data-reveal><span class="muted">مشاركة:</span><button class="btn btn-light btn-sm" id="share">نسخ الرابط</button><a href="news.html" class="btn btn-primary btn-sm">كل الأخبار</a></div>
+    </div>
+    <div class="sec-head mt-4"><h2 class="h2" style="font-size:32px">أخبار ذات صلة</h2></div>
+    <div class="news-grid" id="rel" style="grid-template-columns:repeat(3,1fr)"></div>
+  </div>
+</section>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+const id = +(new URLSearchParams(location.search).get('id')||0); const n = NEWS[id]||NEWS[0];
+$('#title').textContent=n.t; $('#cat').textContent=n.c; $('#date').textContent=n.d; $('#cover').style.backgroundImage=`url('${n.img}')`;
+document.title = n.t + ' | نقابة المهن السينمائية';
+$('#share').onclick=()=>{ try{ navigator.clipboard.writeText(location.href); }catch(e){} toast('تم نسخ الرابط','ok'); };
+$('#rel').innerHTML = NEWS.map((x,i)=>({...x,i})).filter(x=>x.i!==id).slice(0,3).map(x=>`<a href="article.html?id=${x.i}" class="news" data-reveal><div class="im"><div style="background-image:url('${x.img}')"></div></div><div class="bd"><div class="meta"><span class="tag">${x.c}</span><span>${x.d}</span></div><h3>${x.t}</h3></div></a>`).join('');
+observe();
+</script>
+</body>
+</html>

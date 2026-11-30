@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>دخول الأعضاء | نقابة المهن السينمائية</title>
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body data-page="login" data-nofooter>
+
+<section class="auth">
+  <div class="auth-side">
+    <div class="reel-big"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="32" r="5"/><circle cx="32" cy="15" r="6"/><circle cx="32" cy="49" r="6"/><circle cx="17.3" cy="23.5" r="6"/><circle cx="46.7" cy="23.5" r="6"/><circle cx="17.3" cy="40.5" r="6"/><circle cx="46.7" cy="40.5" r="6"/></svg></div>
+    <div>
+      <span class="eyebrow" data-reveal>بوابة الأعضاء</span>
+      <h1 class="h-display mt-2" style="font-size:clamp(44px,5vw,72px)" data-split><span class="chrome-text">أهلاً بيك</span><br><span class="chrome-text">في بيتك</span></h1>
+      <p class="lead mt-2" data-reveal>ادخل برقم عضويتك عشان توصل لكل خدماتك: التجديد، الإفادات، الرحلات والرعاية الطبية.</p>
+    </div>
+    <div class="mcard" data-reveal style="max-width:400px" id="mcard">
+      <div class="reel-bg"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="32" r="5"/><circle cx="32" cy="15" r="6"/><circle cx="32" cy="49" r="6"/><circle cx="17.3" cy="23.5" r="6"/><circle cx="46.7" cy="23.5" r="6"/><circle cx="17.3" cy="40.5" r="6"/><circle cx="46.7" cy="40.5" r="6"/></svg></div>
+      <div class="top"><div class="logo-chip"><img src="assets/img/logo.png" alt=""></div><div class="chip"></div></div>
+      <div class="nm"><div><small>كارنيه العضوية الرقمي</small><b>عضو عامل</b></div><div style="text-align:left"><small>منذ</small><b class="num">1943</b></div></div>
+    </div>
+  </div>
+
+  <div class="auth-form">
+    <div class="panel" data-reveal>
+      <div id="s1">
+        <h3 class="form-title">دخول الأعضاء</h3>
+        <p class="form-sub">للتجربة استخدم رقم العضوية <b class="num">10234</b></p>
+        <div class="field"><label>رقم العضوية</label><input class="input num" id="no" inputmode="numeric" placeholder="مثال: 10234" value="10234"></div>
+        <div class="field mt-2"><label>آخر 4 أرقام من الرقم القومي</label><input class="input num" id="nid" inputmode="numeric" maxlength="4" placeholder="xxxx" value="1234"></div>
+        <button class="btn btn-primary btn-block mt-3" id="go1">إرسال رمز التحقق</button>
+        <p class="center muted mt-2" style="font-size:14px">مش عضو؟ <a href="register.html" style="color:var(--slate-2);font-weight:600">قدّم طلب عضوية</a></p>
+      </div>
+      <div id="s2" class="hidden">
+        <h3 class="form-title">رمز التحقق</h3>
+        <p class="form-sub">أرسلنا رمزًا مكونًا من 4 أرقام إلى رقم الموبايل المسجل <span dir="ltr" class="num">010****4521</span> — (للتجربة: <b class="num">1234</b>)</p>
+        <div class="otp"><input inputmode="numeric"><input inputmode="numeric"><input inputmode="numeric"><input inputmode="numeric"></div>
+        <button class="btn btn-primary btn-block mt-3" id="go2">دخول</button>
+        <button class="btn btn-light btn-block mt-1" id="back">تغيير رقم العضوية</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+tilt('#mcard',14);
+const next = new URLSearchParams(location.search).get('next') || 'services.html';
+$('#go1').onclick=()=>{
+  const no=$('#no').value.trim(), nid=$('#nid').value.trim();
+  if(!no||nid.length!==4){ toast('أدخل رقم العضوية وآخر 4 أرقام من الرقم القومي','err'); return; }
+  $('#go1').textContent='جارِ الإرسال…';
+  setTimeout(()=>{ $('#s1').classList.add('hidden'); $('#s2').classList.remove('hidden'); $('#s2').style.animation='paneIn .6s var(--ease)'; $('#s2 .otp input').focus(); toast('تم إرسال رمز التحقق','ok'); },700);
+};
+$('#back').onclick=()=>{ $('#s2').classList.add('hidden'); $('#s1').classList.remove('hidden'); $('#go1').textContent='إرسال رمز التحقق'; };
+$('#go2').onclick=()=>{
+  if(otpVal(document)!=='1234'){ toast('رمز التحقق غير صحيح','err'); return; }
+  const no=$('#no').value.trim();
+  store.set('cs_member', no===DEMO_MEMBER.no ? {...DEMO_MEMBER} : {...DEMO_MEMBER, no});
+  toast('تم تسجيل الدخول بنجاح','ok'); setTimeout(()=>go(next),700);
+};
+</script>
+</body>
+</html>

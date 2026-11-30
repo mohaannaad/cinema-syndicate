@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>حجز الرحلات | نقابة المهن السينمائية</title>
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body data-page="services">
+
+<section class="page-hero">
+  <div class="bg-word">الرحلات</div>
+  <div class="container">
+    <div class="crumbs" data-reveal><a href="index.html">الرئيسية</a> / <a href="services.html">الخدمات</a> / <span>الرحلات</span></div>
+    <h1 data-split>رحلات <span class="chrome-text">الأعضاء</span></h1>
+    <p class="lead" data-reveal>مصايف ورحلات ثقافية ومهرجانات بأسعار مدعومة لأعضاء النقابة وأسرهم.</p>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="chips" id="cats" data-reveal style="margin-bottom:34px"></div>
+    <div class="trip-grid" id="list"></div>
+  </div>
+</section>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+const cats=['الكل',...new Set(TRIPS.map(t=>t.t))]; let cat='الكل';
+$('#cats').innerHTML = cats.map(c=>`<button class="chip-btn ${c==='الكل'?'active':''}" data-c="${c}">${c}</button>`).join('');
+function render(){
+  $('#list').innerHTML = TRIPS.filter(t=>cat==='الكل'||t.t===cat).map((t,i)=>`
+   <div class="trip" style="animation:paneIn .6s ${i*.07}s var(--ease) both">
+    <div class="im" style="background-image:url('${t.img}')"><span class="tag">${t.t}</span></div>
+    <div class="bd"><h3 class="h3" style="font-size:19px">${t.n}</h3>
+     <div class="row"><span>${I.cal}${t.date}</span><span>${I.clock}${t.d}</span></div>
+     <div><div class="flex" style="justify-content:space-between;font-size:12.5px;margin-bottom:6px"><span class="muted">الأماكن المتبقية</span><b class="num">${t.left} / ${t.seats}</b></div><div class="seats"><i style="width:${(1-t.left/t.seats)*100}%"></i></div></div>
+     <div class="price"><div><b class="num">${t.p.toLocaleString('en')}</b> <small>ج.م / فرد</small></div><button class="btn btn-primary btn-sm" data-id="${t.id}">احجز الآن</button></div>
+    </div></div>`).join('');
+}
+render();
+$('#cats').onclick=e=>{const b=e.target.closest('button'); if(!b) return; cat=b.dataset.c; $$('#cats button').forEach(x=>x.classList.toggle('active',x===b)); render();};
+$('#list').onclick=e=>{
+  const b=e.target.closest('[data-id]'); if(!b) return;
+  if(!requireMember('trips.html')) return;
+  const t=TRIPS.find(x=>x.id==b.dataset.id);
+  openModal(`<h3 class="h3">${t.n}</h3><p class="muted mt-1">${t.date} · ${t.d}</p>
+    <div class="grid-2 mt-2"><div class="field"><label>عدد البالغين</label><input class="input num" type="number" min="1" max="6" value="1" id="ad"></div><div class="field"><label>عدد الأطفال (نصف السعر)</label><input class="input num" type="number" min="0" max="6" value="0" id="ch"></div></div>
+    <div class="summary mt-2"><div class="row total"><span>الإجمالي</span><b class="num" id="tt"></b></div></div>
+    <button class="btn btn-primary btn-block mt-2" id="bk">تأكيد الحجز</button>`);
+  const calc=()=>{ $('#tt').textContent = egp(t.p*(+$('#ad').value) + t.p/2*(+$('#ch').value)); };
+  calc(); $('#ad').oninput=calc; $('#ch').oninput=calc;
+  $('#bk').onclick=()=>{
+    const n=+$('#ad').value + +$('#ch').value; if(n>t.left){ toast('العدد أكبر من الأماكن المتاحة','err'); return; }
+    t.left-=n; const ref=refNo('TRP');
+    $('#modal .mc').innerHTML = `<div class="success"><div class="check">${I.check}</div><h3>تم الحجز المبدئي</h3><p>يرجى سداد قيمة الحجز خلال 72 ساعة لتأكيده.</p><div class="code-box num">${ref}</div><br><button class="btn btn-primary" onclick="closeModal()">تمام</button></div>`;
+    render(); toast('تم حجز '+n+' أماكن','ok');
+  };
+};
+</script>
+</body>
+</html>

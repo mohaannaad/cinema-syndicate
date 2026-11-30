@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>الشُعب الفنية | نقابة المهن السينمائية</title>
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body data-page="divisions">
+
+<section class="page-hero">
+  <div class="bg-word">الشُعب</div>
+  <div class="container">
+    <div class="crumbs" data-reveal><a href="index.html">الرئيسية</a> / <span>الشُعب</span></div>
+    <h1 data-split>الشُعب <span class="chrome-text">الفنية</span></h1>
+    <p class="lead" data-reveal>تسع شُعب تمثل كل المهن السينمائية — لكل شعبة لجنتها وشروط قيدها وأعضاؤها.</p>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="tabs" id="tabs" data-reveal></div>
+    <div class="about-grid" id="pane" style="align-items:center"></div>
+  </div>
+</section>
+
+<section class="section dark">
+  <div class="container">
+    <div class="sec-head"><div><span class="eyebrow" data-reveal>نظرة شاملة</span><h2 class="h2" data-split>كل الشُعب</h2></div></div>
+    <div class="div-grid" id="divGrid" data-stagger></div>
+  </div>
+</section>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+const imgs = NEWS.map(n=>n.img);
+$('#tabs').innerHTML = DIVISIONS.map((d,i)=>`<button data-i="${i}">${d.name}</button>`).join('');
+function show(i){
+  const d = DIVISIONS[i];
+  $$('#tabs button').forEach((b,k)=>b.classList.toggle('active',k==i));
+  $('#pane').innerHTML = `
+   <div style="animation:paneIn .7s var(--ease)">
+     <div style="width:80px;height:80px;color:var(--slate);margin-bottom:20px">${I[d.k]}</div>
+     <span class="eyebrow">الشعبة رقم ${i+1}</span>
+     <h2 class="h2 mt-1">شُعبة ${d.name}</h2>
+     <p class="lead mt-2">${d.desc} تختص الشعبة بتنظيم قيد أعضائها، ومتابعة شئونهم المهنية، وإصدار تصاريح العمل المرتبطة بتخصصها، والمشاركة في تطوير معايير المهنة.</p>
+     <ul class="ticks"><li>لجنة قيد متخصصة</li><li>تصاريح عمل</li><li>ورش وتدريب</li><li>تمثيل في مجلس النقابة</li></ul>
+     <div class="flex"><a href="register.html" class="btn btn-primary">انضم لشعبة ${d.name}</a><a href="services.html#verify" class="btn btn-light">تحقق من عضو</a></div>
+   </div>
+   <div class="about-visual" style="height:460px;animation:paneIn .8s var(--ease)">
+     <div class="ph a" style="background-image:url('${imgs[i%imgs.length]}')"></div>
+     <div class="ph b" style="background-image:url('${imgs[(i+3)%imgs.length]}')"></div>
+   </div>`;
+}
+$('#tabs').onclick=e=>{ const b=e.target.closest('button'); if(b) show(+b.dataset.i); };
+show(+(location.hash.slice(1))||0);
+$('#divGrid').innerHTML = DIVISIONS.map((d,i)=>`<a href="#${i}" class="div-card" data-i="${i}"><span class="ic">${I[d.k]}</span><span class="n num">0${i+1}</span><h3>شُعبة ${d.name}</h3><p>${d.desc}</p></a>`).join('');
+$('#divGrid').onclick=e=>{ const c=e.target.closest('.div-card'); if(!c) return; e.preventDefault(); show(+c.dataset.i); scrollTo({top:$('#tabs').getBoundingClientRect().top+scrollY-120,behavior:'smooth'}); };
+observe();
+</script>
+</body>
+</html>

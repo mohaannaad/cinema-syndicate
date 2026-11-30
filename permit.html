@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>تصريح عمل مؤقت | نقابة المهن السينمائية</title>
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body data-page="services">
+
+<section class="page-hero">
+  <div class="bg-word">تصريح</div>
+  <div class="container">
+    <div class="crumbs" data-reveal><a href="index.html">الرئيسية</a> / <a href="services.html">الخدمات</a> / <span>تصريح عمل مؤقت</span></div>
+    <h1 data-split>تصريح عمل <span class="chrome-text">مؤقت</span></h1>
+    <p class="lead" data-reveal>لغير أعضاء النقابة المشاركين في عمل سينمائي محدد — مصريين أو أجانب.</p>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container layout-2">
+    <form class="panel" id="wz" data-reveal onsubmit="return false" novalidate>
+      <div class="steps"><div class="st active"><span class="bar"></span>بيانات المتقدم</div><div class="st"><span class="bar"></span>بيانات العمل الفني</div><div class="st"><span class="bar"></span>الرسوم</div><div class="st">التصريح</div></div>
+
+      <div class="step-pane active">
+        <h3 class="form-title">بيانات المتقدم</h3><p class="form-sub">بيانات الشخص المطلوب له التصريح.</p>
+        <div class="grid-2">
+          <div class="field full"><label>الاسم بالكامل <em>*</em></label><input class="input" name="name" required></div>
+          <div class="field"><label>الجنسية <em>*</em></label><select class="input" name="nat" required><option value="">اختر</option><option>مصري</option><option>عربي</option><option>أجنبي</option></select></div>
+          <div class="field"><label>رقم الهوية / جواز السفر <em>*</em></label><input class="input num" name="idn" required></div>
+          <div class="field"><label>الوظيفة في العمل <em>*</em></label><select class="input" name="job" required><option value="">اختر</option><option>الإنتاج</option><option>الإخراج</option><option>التصوير</option><option>السيناريو</option><option>المعامل</option><option>المكياج</option><option>المونتاج</option><option>الديكور</option><option>الصوت</option></select></div>
+          <div class="field"><label>رقم الموبايل <em>*</em></label><input class="input num" name="phone" required dir="ltr" inputmode="tel"></div>
+        </div>
+        <div class="form-actions"><a href="services.html" class="btn btn-light">إلغاء</a><button type="button" class="btn btn-primary" data-next>التالي</button></div>
+      </div>
+
+      <div class="step-pane">
+        <h3 class="form-title">بيانات العمل الفني</h3><p class="form-sub">العمل الذي سيشارك فيه المتقدم.</p>
+        <div class="grid-2">
+          <div class="field"><label>اسم العمل <em>*</em></label><input class="input" name="work" required></div>
+          <div class="field"><label>نوع العمل <em>*</em></label><select class="input" name="kind" required><option value="">اختر</option><option>فيلم روائي طويل</option><option>فيلم قصير</option><option>فيلم تسجيلي</option><option>إعلان</option><option>مسلسل</option></select></div>
+          <div class="field"><label>جهة الإنتاج <em>*</em></label><input class="input" name="prod" required></div>
+          <div class="field"><label>مدة التصريح <em>*</em></label><select class="input" name="dur" required><option value="1">شهر واحد — 1,500 ج.م</option><option value="3">3 شهور — 3,500 ج.م</option><option value="6">6 شهور — 6,000 ج.م</option></select></div>
+          <div class="field full"><label>خطاب جهة الإنتاج <em>*</em></label>
+            <label class="drop"><input type="file"><div class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></div><div><b>ارفع خطاب التعاقد</b><small>PDF أو صورة</small></div></label></div>
+        </div>
+        <div class="form-actions"><button type="button" class="btn btn-light" data-prev>السابق</button><button type="button" class="btn btn-primary" data-next data-before="fees">التالي</button></div>
+      </div>
+
+      <div class="step-pane">
+        <h3 class="form-title">الرسوم</h3><p class="form-sub">ملخص الطلب والرسوم المستحقة.</p>
+        <div class="summary" id="sum"></div>
+        <div class="form-actions"><button type="button" class="btn btn-light" data-prev>السابق</button><button type="button" class="btn btn-primary" data-next data-before="issue">دفع وإصدار التصريح</button></div>
+      </div>
+
+      <div class="step-pane">
+        <div class="success"><div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>تم إصدار التصريح المبدئي</h3><p>التصريح ساري بعد اعتماده من الشعبة المختصة خلال 48 ساعة.</p></div>
+        <div class="receipt" id="permitDoc"></div>
+        <div class="flex mt-3" style="justify-content:center"><button type="button" class="btn btn-primary" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> طباعة</button><a href="services.html" class="btn btn-light">الخدمات</a></div>
+      </div>
+    </form>
+    <aside class="side-card" data-reveal="left">
+      <h4>عن التصريح</h4>
+      <ul><li>التصريح خاص بعمل فني واحد ولمدة محددة.</li><li>يُشترط خطاب رسمي من جهة الإنتاج.</li><li>يمكن تجديد التصريح مرة واحدة لنفس العمل.</li></ul>
+      <div class="help">للأجانب: يُرفق صورة الإقامة أو تأشيرة العمل.</div>
+    </aside>
+  </div>
+</section>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+const f = $('#wz'); const price = {1:1500,3:3500,6:6000};
+window.fees = ()=>{
+  if(!$('.drop.has')){ toast('ارفع خطاب جهة الإنتاج','err'); return false; }
+  const p = price[f.elements.dur.value];
+  $('#sum').innerHTML = `<div class="row"><span>المتقدم</span><b>${f.elements.name.value}</b></div><div class="row"><span>الوظيفة</span><b>${f.elements.job.value}</b></div><div class="row"><span>العمل</span><b>${f.elements.work.value} — ${f.elements.kind.value}</b></div><div class="row"><span>المدة</span><b>${f.elements.dur.value} شهر</b></div><div class="row total"><span>الإجمالي</span><b class="num">${egp(p)}</b></div>`;
+};
+window.issue = ()=>{
+  const ref = refNo('PRM'), end = new Date(); end.setMonth(end.getMonth()+ +f.elements.dur.value);
+  $('#permitDoc').innerHTML = `<div class="hd"><img src="${LOGO}" alt=""><span class="tag lock">مبدئي — قيد الاعتماد</span></div>
+   <div class="summary"><div class="row"><span>رقم التصريح</span><b class="num">${ref}</b></div><div class="row"><span>الاسم</span><b>${f.elements.name.value}</b></div><div class="row"><span>الوظيفة</span><b>${f.elements.job.value}</b></div><div class="row"><span>العمل الفني</span><b>${f.elements.work.value}</b></div><div class="row"><span>ساري حتى</span><b>${end.toLocaleDateString('ar-EG')}</b></div></div>`;
+  toast('تم الدفع وإصدار التصريح','ok');
+};
+wizard(f);
+</script>
+</body>
+</html>

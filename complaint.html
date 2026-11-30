@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>شكوى أو مقترح | نقابة المهن السينمائية</title>
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body data-page="services">
+
+<section class="page-hero">
+  <div class="bg-word">صوتك مسموع</div>
+  <div class="container">
+    <div class="crumbs" data-reveal><a href="index.html">الرئيسية</a> / <a href="services.html">الخدمات</a> / <span>شكوى أو مقترح</span></div>
+    <h1 data-split>شكوى أو <span class="chrome-text">مقترح</span></h1>
+    <p class="lead" data-reveal>ابعت شكوتك أو فكرتك، وهترجعلك المتابعة برقم طلب تقدر تستعلم بيه في أي وقت.</p>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container layout-2">
+    <div>
+      <div class="tabs" data-reveal><button class="active" data-t="new">طلب جديد</button><button data-t="track">متابعة طلب</button></div>
+      <form class="panel" id="newF" data-reveal onsubmit="return false" novalidate>
+        <div id="formBody">
+          <h3 class="form-title">نوع الطلب</h3><p class="form-sub">اختر نوع الطلب ثم اكتب التفاصيل.</p>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="kind" value="شكوى" checked><span>شكوى<small>مشكلة في خدمة أو تعامل</small></span></label>
+            <label class="choice"><input type="radio" name="kind" value="مقترح"><span>مقترح<small>فكرة لتطوير العمل</small></span></label>
+            <label class="choice"><input type="radio" name="kind" value="استفسار"><span>استفسار<small>سؤال عام</small></span></label>
+          </div>
+          <div class="grid-2 mt-3">
+            <div class="field"><label>الاسم <em>*</em></label><input class="input" name="name" required></div>
+            <div class="field"><label>رقم الموبايل <em>*</em></label><input class="input num" name="phone" required dir="ltr" pattern="01\d{9}" maxlength="11" placeholder="01xxxxxxxxx"></div>
+            <div class="field"><label>رقم العضوية (إن وجد)</label><input class="input num" name="no"></div>
+            <div class="field"><label>الجهة المعنية <em>*</em></label><select class="input" name="dep" required><option value="">اختر</option><option>شئون الأعضاء</option><option>الرعاية الطبية</option><option>الشئون المالية</option><option>الرحلات والأنشطة</option><option>الموقع الإلكتروني</option></select></div>
+            <div class="field full"><label>الموضوع <em>*</em></label><input class="input" name="subj" required></div>
+            <div class="field full"><label>التفاصيل <em>*</em></label><textarea class="input" name="msg" required maxlength="800" placeholder="اكتب التفاصيل بوضوح…"></textarea><span class="hint"><span id="cnt">0</span>/800</span></div>
+            <div class="field full"><label class="drop"><input type="file"><div class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></div><div><b>مرفق (اختياري)</b><small>صورة أو مستند يوضح الطلب</small></div></label></div>
+          </div>
+          <div class="form-actions"><a href="services.html" class="btn btn-light">إلغاء</a><button class="btn btn-primary" id="send">إرسال الطلب</button></div>
+        </div>
+      </form>
+      <div class="panel hidden" id="trackF">
+        <h3 class="form-title">متابعة طلب</h3><p class="form-sub">أدخل رقم الطلب المرسل إليك. (للتجربة: <b class="num">CMP-2026-48213</b>)</p>
+        <div class="flex"><input class="input num" id="tno" style="flex:1" placeholder="CMP-2026-xxxxx" dir="ltr"><button class="btn btn-primary" id="tbtn">استعلام</button></div>
+        <div id="tres" class="mt-3"></div>
+      </div>
+    </div>
+    <aside class="side-card" data-reveal="left">
+      <h4>التزامنا معاك</h4>
+      <ul><li>الرد المبدئي خلال 48 ساعة عمل.</li><li>سرية تامة لبيانات مقدم الشكوى.</li><li>متابعة الطلب برقم مرجعي حتى الإغلاق.</li></ul>
+      <div class="help">أو زورنا في 20 شارع عدلي — القاهرة</div>
+    </aside>
+  </div>
+</section>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+const f = $('#newF');
+const m = member(); if(m){ f.elements.name.value = m.name; f.elements.no.value = m.no; }
+f.elements.msg.addEventListener('input',e=>$('#cnt').textContent = e.target.value.length);
+$('#send').onclick = ()=>{
+  if(!validate(f)) return;
+  const ref = refNo('CMP');
+  $('#send').textContent = 'جارِ الإرسال…';
+  setTimeout(()=>{
+    $('#formBody').innerHTML = `<div class="success"><div class="check">${I.check}</div><h3>تم استلام ${f.elements.kind.value || 'طلبك'}</h3><p>تم تحويل طلبك إلى الجهة المختصة. احتفظ برقم الطلب للمتابعة.</p><div class="code-box num">${ref}</div><div class="flex" style="justify-content:center"><a href="complaint.html" class="btn btn-light">طلب جديد</a><a href="index.html" class="btn btn-primary">الرئيسية</a></div></div>`;
+    toast('تم إرسال الطلب بنجاح','ok');
+  },900);
+};
+$$('.tabs button').forEach(b=>b.onclick=()=>{
+  $$('.tabs button').forEach(x=>x.classList.toggle('active',x===b));
+  $('#newF').classList.toggle('hidden', b.dataset.t!=='new'); $('#trackF').classList.toggle('hidden', b.dataset.t==='new');
+  $(b.dataset.t==='new'?'#newF':'#trackF').style.animation='paneIn .6s var(--ease)';
+});
+$('#tbtn').onclick = ()=>{
+  const v = $('#tno').value.trim(); if(!v) return $('#tno').classList.add('err');
+  $('#tres').innerHTML = `<div class="summary"><div class="row"><span>رقم الطلب</span><b class="num">${v}</b></div><div class="row"><span>النوع</span><b>شكوى — الرعاية الطبية</b></div><div class="row"><span>الحالة</span><b><span class="tag">قيد المراجعة</span></b></div></div>
+   <div class="timeline mt-3"><div class="tl"><b style="font-size:16px">تم استلام الطلب</b><p>منذ يومين</p></div><div class="tl"><b style="font-size:16px">تحويل لإدارة الرعاية الطبية</b><p>أمس</p></div><div class="tl" style="opacity:.5"><b style="font-size:16px">الرد النهائي</b><p>متوقع خلال 24 ساعة</p></div></div>`;
+};
+</script>
+</body>
+</html>
