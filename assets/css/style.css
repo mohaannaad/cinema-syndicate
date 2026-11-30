@@ -153,7 +153,7 @@ button{cursor:pointer;border:0;background:none}
 .hero-ctas .btn-ghost{color:#fff}
 .hero-meta{display:flex;gap:40px;margin-top:60px;padding-top:30px;border-top:1px solid var(--line-d)}
 .hero-meta div strong{display:block;font-size:34px;font-weight:700;line-height:1.2}
-.hero-meta div span{font-size:13px;color:var(--steel)}
+.hero-meta div>span{font-size:13px;color:var(--steel)}
 
 /* film reels columns */
 .hero-reels{height:640px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;transform:rotate(-8deg) scale(1.05);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
@@ -478,7 +478,7 @@ textarea.input{height:auto;min-height:140px;padding:14px 16px;resize:vertical}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .stat{padding:30px;border-radius:var(--r);background:rgba(255,255,255,.04);border:1px solid var(--line-d)}
 .stat strong{font-size:48px;font-weight:700;line-height:1.1;display:block}
-.stat span{color:var(--silver);font-size:14px}
+.stat>span{color:var(--silver);font-size:14px}
 
 /* contact */
 .contact-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px}
@@ -560,7 +560,9 @@ textarea.input{height:auto;min-height:140px;padding:14px 16px;resize:vertical}
   .hero{padding:120px 0 60px;min-height:auto}
   .hero-reels{height:280px}
   .hero-meta{margin-top:40px}
-  .hero h1{margin:20px 0 12px}
+  .hero h1{margin:20px 0 12px;font-size:clamp(28px,9.4vw,42px);white-space:nowrap}
+  .hero h1 .split-line{display:inline-block;vertical-align:top}
+  .hero h1 .split-line+.split-line{margin-inline-start:.25em}
   .hero-badge{font-size:12.5px}
   .page-hero{padding:130px 0 60px}
   .page-hero h1{font-size:32px}
