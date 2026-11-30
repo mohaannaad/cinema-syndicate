@@ -558,6 +558,8 @@ textarea.input{height:auto;min-height:140px;padding:14px 16px;resize:vertical}
   .lead{font-size:15px}
   .eyebrow{font-size:12px}
   .hero{padding:120px 0 60px;min-height:auto}
+  .hero-reels{height:280px}
+  .hero-meta{margin-top:40px}
   .hero h1{margin:20px 0 12px}
   .hero-badge{font-size:12.5px}
   .page-hero{padding:130px 0 60px}
