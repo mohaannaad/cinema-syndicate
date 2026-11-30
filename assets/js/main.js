@@ -33,7 +33,15 @@ function buildLayout(){
         <span class="nav-indicator"></span>
       </div>
       <div class="nav-actions">
-        ${m ? `<div class="member-chip"><span>${m.name.split(' ')[0]}</span><div class="av">${m.name[0]}</div><button id="logout" title="خروج">خروج</button></div>`
+        ${m ? `<div class="member-menu">
+            <button class="member-chip" id="memberBtn" aria-haspopup="true" aria-expanded="false"><span class="av">${m.name[0]}</span><span class="nm">${m.name.split(' ')[0]}</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="member-drop" role="menu">
+              <div class="md-head"><b>${m.name}</b><small>عضوية رقم <span class="num">${m.no}</span> · ${m.div}</small></div>
+              <a href="services.html" role="menuitem">${I.card} خدماتي</a>
+              <a href="renewal.html" role="menuitem">${I.cert} تجديد الاشتراك</a>
+              <button id="logout" class="md-out" role="menuitem">${I.lock} تسجيل الخروج</button>
+            </div>
+          </div>`
             : `<a href="login.html" class="btn btn-primary btn-sm">${I.lock.replace('<svg','<svg style="width:16px"')} دخول الأعضاء</a>`}
         <button class="burger" aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
       </div>
@@ -107,6 +115,13 @@ window.addEventListener('scroll',()=>{
 /* mobile menu */
 $('.burger').addEventListener('click',()=>{ $('.mmenu').classList.toggle('open'); document.body.style.overflow = $('.mmenu.open') ? 'hidden' : ''; });
 
+/* member menu */
+const mBtn = $('#memberBtn');
+if(mBtn){
+  mBtn.addEventListener('click',e=>{ e.stopPropagation(); const o = mBtn.parentElement.classList.toggle('open'); mBtn.setAttribute('aria-expanded', o); });
+  document.addEventListener('click',e=>{ if(!e.target.closest('.member-menu')) { mBtn.parentElement.classList.remove('open'); mBtn.setAttribute('aria-expanded', false); } });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') mBtn.parentElement.classList.remove('open'); });
+}
 /* logout */
 $('#logout')?.addEventListener('click',()=>{ store.del('cs_member'); toast('تم تسجيل الخروج','ok'); setTimeout(()=>go('index.html'),600); });
 
