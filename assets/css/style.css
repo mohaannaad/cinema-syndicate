@@ -75,7 +75,7 @@ button{cursor:pointer;border:0;background:none}
 .nav-links a:hover{color:var(--ink)}
 .nav-links a.active{color:var(--ink);font-weight:700}
 .nav-indicator{position:absolute;bottom:3px;height:3px;border-radius:3px;background:var(--slate);transition:all .5s var(--ease)}
-.nav-actions{display:flex;gap:8px;align-items:center}
+.nav-actions{display:flex;gap:8px;align-items:center;margin-inline-start:auto}
 .burger{display:none;width:44px;height:44px;border-radius:12px;background:var(--ink);color:#fff;place-items:center}
 .burger svg{width:22px}
 .member-chip{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border-radius:14px;background:var(--silver-2);font-size:13.5px;font-weight:600}
@@ -516,8 +516,8 @@ textarea.input{height:auto;min-height:140px;padding:14px 16px;resize:vertical}
 .flex{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 
 /* cursor follower */
-.cursor{position:fixed;top:0;left:0;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(31,75,88,.6);pointer-events:none;z-index:998;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s,border-color .3s;mix-blend-mode:difference}
-.cursor.big{width:80px;height:80px;background:rgba(255,255,255,.9);border-color:transparent}
+.cursor{position:fixed;top:0;left:0;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(31,75,88,.6);pointer-events:none;z-index:998;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s,border-color .3s}
+.cursor.big{width:64px;height:64px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.75)}
 @media (hover:none){.cursor{display:none}}
 
 /* ---------- responsive ---------- */
@@ -549,6 +549,48 @@ textarea.input{height:auto;min-height:140px;padding:14px 16px;resize:vertical}
   .steps .st{font-size:0}
   .about-visual{height:400px}
   .otp input{width:48px;height:56px}
+}
+@media (max-width:700px){
+  body{font-size:15px}
+  .h1{font-size:46px}
+  .h2{font-size:28px;line-height:1.4}
+  .h3{font-size:19px}
+  .lead{font-size:15px}
+  .eyebrow{font-size:12px}
+  .hero{padding:120px 0 60px;min-height:auto}
+  .hero h1{margin:20px 0 12px}
+  .hero-badge{font-size:12.5px}
+  .page-hero{padding:130px 0 60px}
+  .page-hero h1{font-size:32px}
+  .page-hero .bg-word{font-size:90px;bottom:-20px}
+  .sec-head{margin-bottom:34px;gap:18px}
+  .strip-track span{font-size:22px;gap:36px}
+  .strip-track{gap:36px}
+  .svc{min-height:auto;padding:24px 20px 20px}
+  .svc h3{font-size:17px}
+  .div-card{min-height:160px;padding:26px 22px}
+  .div-card h3{font-size:21px}
+  .div-card p{max-height:80px;opacity:1}
+  .poster .info h3{font-size:19px}
+  .news h3,.news.feature h3{font-size:16px}
+  .pio{flex-basis:220px}
+  .pio h4{font-size:22px}
+  .quote{font-size:20px}
+  .about-visual .year strong{font-size:32px}
+  .about-visual .year{padding:14px 18px}
+  .stat{padding:22px}
+  .stat strong{font-size:32px}
+  .tl b{font-size:21px}
+  .mmenu{padding:110px 7% 30px}
+  .mmenu a{font-size:19px;padding:12px 0}
+  .form-title{font-size:19px}
+  .success h3{font-size:22px}
+  .success .check{width:84px;height:84px}
+  .code-box{font-size:16px}
+  .btn{height:46px;font-size:14px;padding:0 18px}
+  .nav .brand img{height:34px}
+  .mcard .nm b{font-size:16px}
+  .footer{padding:60px 0 24px}
 }
 @media print{
   .header,.footer,.shutter,.grain,.cursor,.page-hero,.side-card,.form-actions,.steps,.toasts,.no-print{display:none!important}
